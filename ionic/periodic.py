@@ -8,7 +8,7 @@ class Element:
     symbol: str
     name: str
     charges: tuple
-    anion: str = None
+    anion: str | None = None
 
 @dataclasses.dataclass
 class PolyatomicIon:

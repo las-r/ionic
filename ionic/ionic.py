@@ -7,12 +7,12 @@ from . import periodic
 
 @dataclasses.dataclass
 class Ion:
-    element: periodic.Element
+    atom: periodic.Element | periodic.PolyatomicIon
     charge: int
 
     def formula(self, count=1):
-        formula = self.element.formula if isinstance(self.element, periodic.PolyatomicIon) else self.element.symbol
-        if isinstance(self.element, periodic.PolyatomicIon) and count > 1:
+        formula = self.atom.formula if isinstance(self.atom, periodic.PolyatomicIon) else self.atom.symbol
+        if isinstance(self.atom, periodic.PolyatomicIon) and count > 1:
             formula = f"({formula})"
         if count > 1:
             formula += str(count)
@@ -28,7 +28,7 @@ class IonicCompound:
     def __post_init__(self):
         if self.cation.charge <= 0 or self.anion.charge >= 0:
             raise ValueError("Invalid ion charges")
-        if self.cation.charge not in self.cation.element.charges or self.anion.charge not in self.anion.element.charges:
+        if self.cation.charge not in self.cation.atom.charges or self.anion.charge not in self.anion.atom.charges:
             raise ValueError("Invalid element charge")
         r = math.gcd(abs(self.cation.charge), abs(self.anion.charge))
         self.cationCount = abs(self.anion.charge) // r
@@ -40,8 +40,8 @@ class IonicCompound:
         return self.cation.formula(self.cationCount) + self.anion.formula(self.anionCount)
 
     def name(self):
-        cation = self.cation.element
-        anion = self.anion.element
+        cation = self.cation.atom
+        anion = self.anion.atom
         anionName = anion.name if isinstance(anion, periodic.PolyatomicIon) else anion.anion
         if isinstance(cation, periodic.PolyatomicIon):
             return f"{cation.name.capitalize()} {anionName}"
