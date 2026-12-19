@@ -5,5 +5,5 @@ salt = ionic.IonicCompound(
     ionic.Ion(ionic.periodic.polyatomic["SO4"], -2)
 )
 
-print(salt.equation())
-print(salt.name())
+print(salt.equation)
+print(salt.name)
