@@ -36,9 +36,11 @@ class IonicCompound:
         if self.cation.charge * self.cationCount + self.anion.charge * self.anionCount != 0:
             raise ValueError("Charges aren't balanced")
 
+    @property
     def formula(self):
         return self.cation.formula(self.cationCount) + self.anion.formula(self.anionCount)
 
+    @property
     def name(self):
         cation = self.cation.atom
         anion = self.anion.atom
@@ -50,9 +52,10 @@ class IonicCompound:
         numerals = ("", "I", "II", "III", "IV", "V", "VI", "VII")
         return f"{cation.name.capitalize()}({numerals[abs(self.cation.charge)]}) {anionName}"
 
+    @property
     def equation(self, v=False):
         return (
             f"{self.cationCount if self.cationCount != 1 else ''}{self.cation.formula()}^{abs(self.cation.charge) if abs(self.cation.charge) != 1 else ''}+"
             f" + {self.anionCount if self.anionCount != 1 else ''}{self.anion.formula()}^{abs(self.anion.charge) if abs(self.anion.charge) != 1 else ''}-"
-            f" -> {self.formula()}"
+            f" -> {self.formula}"
         )
